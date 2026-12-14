@@ -81,10 +81,10 @@ function getEmptyMessage() {
     return "還沒有任何待辦事項,新增一個吧!";
   }
   if (currentFilter === "active") {
-    return "目前沒有未完成的待辦事項。";
+    return "目前沒有未完成的待辦事項；已完成的項目仍保留在「全部」清單中。";
   }
   if (currentFilter === "completed") {
-    return "目前沒有已完成的待辦事項。";
+    return "目前沒有已完成的待辦事項；未完成的項目仍保留在「全部」清單中。";
   }
   return "還沒有任何待辦事項,新增一個吧!";
 }
