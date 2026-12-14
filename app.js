@@ -6,6 +6,7 @@ const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
 const emptyState = document.getElementById("empty-state");
 const remainingCount = document.getElementById("remaining-count");
+const clearCompletedButton = document.getElementById("clear-completed");
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
 const themeLabel = document.getElementById("theme-label");
@@ -132,6 +133,7 @@ function renderTodos() {
   emptyState.textContent = getEmptyMessage();
   const remaining = todos.filter((todo) => !todo.completed).length;
   remainingCount.textContent = `未完成:${remaining} 項`;
+  clearCompletedButton.disabled = !todos.some((todo) => todo.completed);
 }
 
 // 切換目前篩選條件並同步按鈕狀態。
@@ -166,6 +168,20 @@ form.addEventListener("submit", (event) => {
 
   input.value = "";
   input.focus();
+});
+
+clearCompletedButton.addEventListener("click", () => {
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  if (completedCount === 0) return;
+
+  const confirmed = window.confirm(
+    `確定要清除 ${completedCount} 項已完成的待辦事項嗎？此操作無法復原。`
+  );
+  if (!confirmed) return;
+
+  todos = todos.filter((todo) => !todo.completed);
+  saveTodos();
+  renderTodos();
 });
 
 themeToggle.addEventListener("click", () => {

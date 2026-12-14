@@ -179,6 +179,7 @@ h1 {
 .add-button:focus-visible,
 .theme-toggle:focus-visible,
 .filter-button:focus-visible,
+.clear-completed-button:focus-visible,
 .delete-button:focus-visible,
 .todo-checkbox:focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -291,7 +292,7 @@ h1 {
 
 .app-footer {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
   margin-top: 24px;
   padding-top: 17px;
@@ -300,7 +301,38 @@ h1 {
   font-size: 0.86rem;
 }
 
+.footer-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clear-completed-button {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.clear-completed-button:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger-hover);
+}
+
+.clear-completed-button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
 .footer-note {
+  align-self: flex-end;
   text-align: right;
 }
 
