@@ -1,5 +1,6 @@
 const STORAGE_KEY = "mcp2-todo-list";
 const THEME_STORAGE_KEY = "mcp2-todo-theme";
+const FILTER_STORAGE_KEY = "mcp2-todo-filter";
 
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
@@ -139,6 +140,7 @@ function renderTodos() {
 // 切換目前篩選條件並同步按鈕狀態。
 function setFilter(filter) {
   currentFilter = filter;
+  localStorage.setItem(FILTER_STORAGE_KEY, filter);
 
   filterButtons.forEach((button) => {
     const isActive = button.dataset.filter === filter;
@@ -147,6 +149,13 @@ function setFilter(filter) {
   });
 
   renderTodos();
+}
+
+// 載入並驗證篩選偏好，無效值回退為「全部」。
+function initializeFilter() {
+  const savedFilter = localStorage.getItem(FILTER_STORAGE_KEY);
+  currentFilter = ["all", "active", "completed"].includes(savedFilter) ? savedFilter : "all";
+  setFilter(currentFilter);
 }
 
 form.addEventListener("submit", (event) => {
@@ -202,4 +211,4 @@ systemTheme.addEventListener("change", (event) => {
 });
 
 initializeTheme();
-renderTodos();
+initializeFilter();
