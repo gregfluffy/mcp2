@@ -12,7 +12,13 @@
   <main class="app">
     <header class="app-header">
       <p class="eyebrow">把每一天整理得更從容</p>
-      <h1>我的待辦清單</h1>
+      <div class="title-row">
+        <h1>我的待辦清單</h1>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">深色模式</span>
+        </button>
+      </div>
       <p class="subtitle">寫下接下來要完成的事，一步一步來。</p>
     </header>
 
@@ -27,6 +33,12 @@
       >
       <button class="add-button" type="submit">新增</button>
     </form>
+
+    <div class="filters" role="group" aria-label="篩選待辦事項">
+      <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="filter-button" type="button" data-filter="active" aria-pressed="false">未完成</button>
+      <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+    </div>
 
     <ul id="todo-list" class="todo-list" aria-label="待辦事項" aria-live="polite"></ul>
     <p id="empty-state" class="empty-state">還沒有任何待辦事項,新增一個吧!</p>
